@@ -17,7 +17,7 @@
 </sub>
 
 
-**<a name="getdata"></a>(b). Load ID list and phenotype through a module**
+**Load ID list and phenotype through a module**
 
 ```
 cd Patric_data

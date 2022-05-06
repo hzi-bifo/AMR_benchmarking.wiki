@@ -1,5 +1,5 @@
-Welcome to the AMR_benchmarking_khu wiki!
-A list of species and antibiotics involved in this benchmarking study:
+
+**A list of species and antibiotics involved in this benchmarking study:**
 <sub>
 | Species  | Antibiotics | Number of antibiotics |
 | ------------- | ------------- |------------- |

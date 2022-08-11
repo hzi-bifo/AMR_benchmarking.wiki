@@ -17,3 +17,6 @@
 </sub>
 
 
+![alt text](./doc/samplesize.png)
+
+

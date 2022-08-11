@@ -16,5 +16,5 @@
 |*Campylobacter jejuni*|tetracycline|1|395|
 </sub>
 
-![](https://github.com/hzi-bifo/AMR_benchmarking_khu/doc/samplesize.png)
+![Data sets](https://github.com/hzi-bifo/AMR_benchmarking_khu/doc/samplesize.png)
 

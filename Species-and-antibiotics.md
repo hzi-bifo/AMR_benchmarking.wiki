@@ -17,6 +17,6 @@
 </sub>
 
 
-![alt text](./doc/samplesize.png)
+![alt text](https://github.com/hzi-bifo/AMR_benchmarking_khu/doc/samplesize.png)
 
 

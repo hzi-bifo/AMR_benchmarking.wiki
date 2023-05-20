@@ -3,7 +3,7 @@
 <sub>
 | Species  | Antibiotics | Number of antibiotics | Number of genomes |
 | ------------- | ------------- |------------- |------------- |
-| *Mycobacterium tuberculosis* | amikacin , capreomycin, ethambutol, ethiomide, ethionamide, isoniazid, kanamycin, ofloxacin, pyrazinamide, rifampicin, streptomycin  | 11  | |
+| *Mycobacterium tuberculosis* | amikacin , capreomycin, ethambutol, ethiomide, ethionamide, isoniazid, kanamycin, ofloxacin, pyrazinamide, rifampicin, streptomycin  | 11  | 13550|
 | *Salmonella enterica*| amoxicillin/clavulanic acid, ampicillin, cefoxitin, ceftiofur, ceftriaxone, chloramphenicol, gentamicin, nalidixic acid, streptomycin, sulfisoxazole, tetracycline| 11 |1922|
 |*Streptococcus pneumoniae*|chloramphenicol, erythromycin, penicillin, tetracycline, trimethoprim/sulfamethoxazole|5|5266|
 |*Neisseria gonorrhoeae*|azithromycin, cefixime|2|680|

@@ -4,7 +4,7 @@
 
 
 
-<img src="https://github.com/hzi-bifo/AMR_benchmarking/blob/main/doc/recommendation.png" width="48000">
+<img src="https://github.com/hzi-bifo/AMR_benchmarking/blob/main/doc/recommendation.png" width="480000">
 
 
 

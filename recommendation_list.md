@@ -1,10 +1,10 @@
-![](https://github.com/hzi-bifo/AMR_benchmarking/blob/main/doc/recommendation.png)
+
   
 
 
 
 
-
+<img src="https://github.com/hzi-bifo/AMR_benchmarking/blob/main/doc/recommendation.png" width="48">
 
 
 

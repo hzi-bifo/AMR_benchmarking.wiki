@@ -1,4 +1,4 @@
-|                 |     | Random folds                                                      | Phylogeny-aware folds                                       | Homology-aware folds                                        |
+|  Species           |  Antibiotics | Random folds                                                      | Phylogeny-aware folds                                       | Homology-aware folds                                        |
 | -------------------- | --- | ----------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------- |
 | E. coli         | AMX | Point-/ResFinder                                                  | Point-/ResFinder                                            | Point-/ResFinder                                            |
 | E. coli         | AMC | Seq2Geno2Pheno                                                    | Kover                                                       | Kover                                                       |

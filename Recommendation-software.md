@@ -1,4 +1,4 @@
-|     Species     |     Antibiotic                   | Random folds                                               | Phylogeny-aware folds                                | Homology-aware folds                                 |
+|     Species     |Antibiotic                        | Random folds                                               | Phylogeny-aware folds                                | Homology-aware folds                                 |
 | --------------- | ----------------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
 | E. coli         | amoxicillin                   | ResFinder                                                  | ResFinder                                            | ResFinder                                            |
 | E. coli         | amoxicillin/clavulanic acid   | Seq2Geno2Pheno                                             | Kover                                                | Kover                                                |

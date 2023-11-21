@@ -1,6 +1,6 @@
 - Users, who would like to reproduce this AMR benchmarking results, are not advised to change settings in this category. 
 - But you can change them accordingly when you want to make use of this benchmarking workflow to explore more. 
-- For species related to multi-models, we have listed the possible maximum (in terms of data sets this study provides) for each setting, so you can explore as you like by reducing the species, but not by adding others on.
+- For multi-models, we have listed the possible maximum benchmarking species (in terms of dataset this study provides);  you can explore as you like by making new combinations of the listed species. Users, who would like to reproduce this AMR benchmarking results, are not advised to change settings in this category. 
  
 
 |option|	action	|values ([default])|

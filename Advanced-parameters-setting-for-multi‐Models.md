@@ -5,7 +5,6 @@
 
 |option|	action	|values ([default])|
 | ------------- | ------------- |------------- |
-|QC_criteria|Sample quality control level. Can be loose or strict.| loose|
 |species_list_multi_antibiotics|Benchmarked species for single-species multi-antibiotic model. |Mycobacterium_tuberculosis, Escherichia_coli, Staphylococcus_aureus, Salmonella_enterica, Klebsiella_pneumoniae, Pseudomonas_aeruginosa, Acinetobacter_baumannii, Streptococcus_pneumoniae, Neisseria_gonorrhoeae|
 |species_list_multi_species|Benchmarked species for multi-species models. |Mycobacterium_tuberculosis, Salmonella_enterica, Streptococcus_pneumoniae, Escherichia_coli, Staphylococcus_aureus, Klebsiella_pneumoniae, Acinetobacter_baumannii, Pseudomonas_aeruginosa, Campylobacter_jejuni|
 |merge_name| Used to name the folder for multi-models. E.g. multi-models of M. tuberculosis and S. enterica will result in Mt_Se.|Mt_Se_Sp_Ec_Sa_Kp_Ab_Pa_Cj|

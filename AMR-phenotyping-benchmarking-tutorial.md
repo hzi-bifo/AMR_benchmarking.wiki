@@ -1,37 +1,87 @@
 Welcome to the tutorials for evaluating ML-based methods with nested cross-validations and for evaluating ML-based methods that do not necessitate hyperparameter cross-validations.
 
+- [1. Configure file](#config)
+- [2. Setup](#setup)
+  - [2.1 Dependencies](#Dependencies)
+  - [2.2 Installation](#Installation)
+  - [2.3 Download genome sequences](#data)
+- [3. ML-based methods evaluation](#evaluation1)
+  - [3.1 Input](#Input1)
+  - [3.2 Feature building](#feature)
+  - [3.3 Nested cross-validation](#nCV)
+  - [3.4 Run the workflow](#run1)
+  - [3.5 Outputs](#outputs)
+- [4. Rule-based methods evaluation](#evaluation2)
+  - [4.1 Input](#Input2)
+  - [4.2 AMR reports generation](#report)
+  - [4.3 Iterative evaluation](#iter)
+  - [4.4 Run the workflow and outputs](#outputs)
 
-- [1. Setup](#setup)
-  - [1.1 Dependencies](#Dependencies)
-  - [1.2 Installation](#Installation)
-- [2. ML-based methods evaluation 1](#evaluation1)
-  - [2.1 Input](#Input1)
-  - [2.2 Feature building](#feature)
-  - [2.3 Nested cross-validation](#nCV)
-  - [2.4 Run the workflow](#run1)
-  - [2.5 Outputs](#outputs)
-- [3. Rule-based methods evaluation](#evaluation2)
-  - [3.1 Input](#Input2)
-  - [3.2 AMR reports generation](#report)
-  - [3.3 Iterative evaluation](#iter)
-  - [3.4 Run the workflow and outputs](#outputs)
-    
+
+
+## <a name="config"></a>1. Configure file
+Set the configure file `Config.yaml` in the root folder. You need to set the following options for evaluating your .
+
+| option | action | values ([default])|
+| ------------- | ------------- |------------- |
+|dataset_location| To where the PATRIC dataset will be downloaded. ~246G| /vol/projects/BIFO/patric_genome|
+|output_path| To where to generate the `Results` folder for the direct results of each software and further visualization. | ./|
+|log_path| To where to generate the `log` folder for the intermediate files (~10 TB, while regularly cleaning files related to completed benchmarking species). | ./|
+|n_jobs| CPU cores (>1) to use. | 10 |
+|amr_env_name |conda env for general use |amr_env|
+
+
+- Create a bash script
+- 
+```
+function parse_yaml {
+   local prefix=$2
+   local s='[[:space:]]*' w='[a-zA-Z0-9_]*' fs=$(echo @|tr @ '\034')
+   sed -ne "s|^\($s\):|\1|" \
+        -e "s|^\($s\)\($w\)$s:$s[\"']\(.*\)[\"']$s\$|\1$fs\2$fs\3|p" \
+        -e "s|^\($s\)\($w\)$s:$s\(.*\)$s\$|\1$fs\2$fs\3|p"  $1 |
+   awk -F$fs '{
+      indent = length($1)/2;
+      vname[indent] = $2;
+      for (i in vname) {if (i > indent) {delete vname[i]}}
+      if (length($3) > 0) {
+         vn=""; for (i=0; i<indent; i++) {vn=(vn)(vname[i])("_")}
+         printf("%s%s%s=\"%s\"\n", "'$prefix'",vn, $2, $3);
+      }
+   }'
+}
+eval $(parse_yaml Config.yaml)
+
+export PATH="$PWD"/src:$PATH
+export PYTHONPATH=$PWD
+SCRIPT=$(realpath "$0")
+SCRIPTPATH=$(dirname "$SCRIPT")
+```
+
 ## <a name="setup"></a>1. Setup
 ### <a name="Dependencies"></a>1.1 Dependencies
   -    Linux OS and `conda`. Miniconda2 4.8.4 was used by us
 ### <a name="Installation"></a>1.2 Installation
-  - Create two conda environments
+  - Create two conda environments, named amr_env and resfiner_env
   - Install packages with conda  
   ```
   conda env create -n  amr_env  -f ./install/amr_env.yml python=3.7
-  conda env create -n resfiner_env  -f ./install/res_env.yml  
   ```
+### <a name="data"></a>1.3 Download genome sequences
+```
+bash ./scripts/data_preprocess/retrieve_PATRIC_data.sh ${dataset_location}
+```
+
 ## <a name="evaluation1"></a>2. ML-based methods evaluation
   
-An example of evaluating a ML-based software that could use the scikit-learn module for training classifiers, and the feature matrix could be built without phenotype information. Among our benchmarked methods, Seq2Geno2Pheno falls into this category.
+An example of evaluating the ML-based method that could 1) use the scikit-learn module for training classifiers, 2) the feature matrix could be built without phenotype information. Among our benchmarked methods, Seq2Geno2Pheno falls into this category.
 
 ### <a name="Input1"></a>2.1 Input
+Specify the  Config.yaml
 
+```
+
+```
 
 ### <a name="feature"></a>2.2 Feature building
 

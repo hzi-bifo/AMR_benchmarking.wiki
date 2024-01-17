@@ -1,6 +1,4 @@
 
-
-
 <!--- ![Data sets](https://github.com/hzi-bifo/AMR_benchmarking_khu/blob/main/doc/samplesize.png) ---> 
 
 ## Single-species-antibiotic datasets
@@ -26,6 +24,7 @@
 |*Pseudomonas aeruginosa*|ceftazidime, ciprofloxacin, levofloxacin, meropenem, tobramycin|5|891|
 |*Campylobacter jejuni*|tetracycline|1|395|
 </sub>
+
 ## Single-species multi-antibiotic datasets
  - Each genome (sample) is represented by its unique PATRIC ID.
  - In total, there are nine datasets, each corresponding to a species (<em>M. tuberculosis, E. coli, S. aureus, S. enterica, K. pneumoniae, P. aeruginosa, A. baumannii, S. pneumoniae, N. gonorrhoeae</em>).

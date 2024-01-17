@@ -1,11 +1,10 @@
-tutorial for evaluating ML-based methods with nested cross-validations
-tutorial for evaluating ML-based methods that do not necessitate hyperparameter cross-validations 
+Welcome to the tutorials for evaluating ML-based methods with nested cross-validations and for evaluating ML-based methods that do not necessitate hyperparameter cross-validations.
 
 
 - [1. Setup](#setup)
   - [1.1 Dependencies](#Dependencies)
   - [1.2 Installation](#Installation)
-- [2. ML-based methods evaluation](#evaluation1)
+- [2. ML-based methods evaluation 1](#evaluation1)
   - [2.1 Input](#Input1)
   - [2.2 Feature building](#feature)
   - [2.3 Nested cross-validation](#nCV)

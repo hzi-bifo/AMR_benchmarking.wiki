@@ -1,4 +1,4 @@
-# AMR phenotyping benchmarking tutorial
+
 
 - [1. Setup](#setup)
   - [1.1 Dependencies](#Dependencies)

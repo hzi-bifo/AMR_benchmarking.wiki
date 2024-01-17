@@ -1,5 +1,5 @@
 
-**A list of species and antibiotics involved in this benchmarking study:**
+## Species and antibiotics
 <sub>
 | Species  | Antibiotics | Number of antibiotics | Number of genomes |
 | ------------- | ------------- |------------- |------------- |

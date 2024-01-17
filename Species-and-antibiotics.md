@@ -1,5 +1,6 @@
 
 ## Species and antibiotics
+
 <sub>
 | Species  | Antibiotics | Number of antibiotics | Number of genomes |
 | ------------- | ------------- |------------- |------------- |

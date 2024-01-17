@@ -1,13 +1,15 @@
 
 
+
 - [1. Setup](#setup)
   - [1.1 Dependencies](#Dependencies)
   - [1.2 Installation](#Installation)
 - [2. ML-based methods evaluation](#evaluation1)
   - [2.1 Input](#Input1)
   - [2.2 Feature building](#feature)
-  - [2.3 Nested cross-evaluation](#nCV)
-  - [2.4 Run the workflow and outputs](#outputs)
+  - [2.3 Nested cross-validation](#nCV)
+  - [2.4 Run the workflow](#run1)
+  - [2.5 Outputs](#outputs)
 - [3. Rule-based methods evaluation](#evaluation2)
   - [3.1 Input](#Input2)
   - [3.2 AMR reports generation](#report)
@@ -15,9 +17,9 @@
   - [3.4 Run the workflow and outputs](#outputs)
     
 ## <a name="setup"></a>1. Setup
-### 1.1 Dependencies
+### <a name="Dependencies"></a>1.1 Dependencies
   -    Linux OS and `conda`. Miniconda2 4.8.4 was used by us
-### 1.2 Installation
+### <a name="Installation"></a>1.2 Installation
   - Create two conda environments
   - Install packages with conda  
   ```
@@ -27,6 +29,17 @@
 ## <a name="evaluation1"></a>2. ML-based methods evaluation
   
 An example of evaluating a ML-based software that could use the scikit-learn module for training classifiers, and the feature matrix could be built without phenotype information. Among our benchmarked methods, Seq2Geno2Pheno falls into this category.
+
+### <a name="Input1"></a>2.1 Input
+
+
+### <a name="feature"></a>2.2 Feature building
+
+
+### <a name="feature"></a>2.2 Feature building
+
+
+### <a name="run1"></a>2.4 Run the workflow
 
 (1). <a href="https://github.com/hzi-bifo/AMR_benchmarking/blob/main/AMR_software/Pseudo/benchmarking.py"> Integrate the ML model to the evaluation framework based on instructions </a>  
 (2). Run the <a href="https://github.com/hzi-bifo/AMR_benchmarking/blob/main/AMR_software/Pseudo/evaluate.py"> evaluation python scripts</a> 

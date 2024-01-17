@@ -1,4 +1,4 @@
-Welcome to the tutorials for evaluating ML-based methods with nested cross-validations and for evaluating ML-based methods that do not necessitate hyperparameter cross-validations.
+Welcome to the tutorials for evaluating ML-based methods with nested cross-validations and ML-based methods that do not necessitate hyperparameter cross-validations.
 
 - [1. Configure file](#config)
 - [2. Setup](#setup)

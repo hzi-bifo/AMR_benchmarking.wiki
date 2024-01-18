@@ -1,4 +1,6 @@
-Welcome to the tutorials for evaluating ML-based methods with nested cross-validations and ML-based methods that do not necessitate hyperparameter cross-validations.
+Our [AMR phenotyping benchmarking workflow](https://github.com/hzi-bifo/AMR_benchmarking) is a collection of benchmarking datasets with predefined partitioning, adapted AMR phenotyping methods, each assigned with nested cross-validation or its derivatives evaluation approaches depending on the software's intrinsic design, a set of metrics, and summary tables and visualizations generation procedures. 
+
+In this tutorial, we provide a step-by-step fundamental guide for using our workflow to evaluate a model currently out of our benchmarking choice or a potential model that could be released in the feature by any third party. Two types of machine-learning(ML)-based AMR phenotyping methods are provided as examples. The first type is evaluated via nested cross-validations and the second type does not necessitate hyperparameter cross-validations, thus is evaluated via an iterative evaluation approach.
 
 - [1. Configure file](#config)
 - [2. Setup](#setup)

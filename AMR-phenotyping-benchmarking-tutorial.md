@@ -9,7 +9,7 @@ In this tutorial, we provide a step-by-step fundamental guide for using our work
 ## Table of Contents
 
 - [1. Setup](#setup)
-  - [1.1 Configure file](#config)
+  - [1.1 Configuration file](#config)
   - [1.2 Dependencies](#Dependencies)
   - [1.3 Installation](#Installation)  
   - [1.4 Download genome sequences](#data)
@@ -34,7 +34,7 @@ In this tutorial, we provide a step-by-step fundamental guide for using our work
 git clone https://github.com/hzi-bifo/AMR_benchmarking.git
 ```
 
-### <a name="config"></a>1.1 Configure file
+### <a name="config"></a>1.1 Configuration file
 - Set the configure file `Config.yaml` in the root folder. You only need to set the following items; please maintain the default values for the rest.
 
 | option | action | values ([default])|

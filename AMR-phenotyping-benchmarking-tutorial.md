@@ -30,7 +30,7 @@ In this tutorial, we provide a step-by-step fundamental guide for using our work
 
 ## <a name="setup"></a>1. Setup
 - Download our AMR benchmarking workflow
-```
+```console
 git clone https://github.com/hzi-bifo/AMR_benchmarking.git
 ```
 
@@ -50,7 +50,7 @@ git clone https://github.com/hzi-bifo/AMR_benchmarking.git
 ### <a name="Installation"></a>1.3 Installation
 
 - Load the options set in `Config.yaml` in Linux shell
-```
+```console
 function parse_yaml {
    local prefix=$2
    local s='[[:space:]]*' w='[a-zA-Z0-9_]*' fs=$(echo @|tr @ '\034')
@@ -81,16 +81,17 @@ SCRIPTPATH=$(dirname "$SCRIPT")
   ```
 ### <a name="data"></a>1.4 Download genome sequences
 - Download genome sequences via Linux shell
-```
+```console
 bash ./scripts/data_preprocess/retrieve_PATRIC_data.sh ${dataset_location}
 ```
 
 ## <a name="evaluation1"></a>2.The first example: ML-based methods nested cross-validation
   - Create a folder under the `AMR_software` directory, preferably named as the software's name, e.g. `Pseudo` in this tutorial
-  - Create two Python files, named `benchmarking.py` and `evaluate_1.py`
+  - Copy Python files `benchmarking.py` and `evaluate_ncv.py` from `Pseudo` directory to your newly created fold
+
 ### <a name="feature"></a>2.1 Feature building
   - Integrate the feature-building procedure into `benchmarking.py` via `prepare_feature` function
-```
+```python
 def prepare_feature(self):
     df_species,antibiotics=extract_infor(self.level,self.f_all,self.s,self.temp_path,self.software_name)
     for species, antibiotics in zip(df_species, antibiotics):
@@ -126,7 +127,7 @@ def prepare_feature(self):
 	  - Specify the model's classifiers' hyperparameter selection range
 
 
-  ```
+  ```python
   def nested_cv(self): ### nested CV
       df_species,antibiotics=extract_infor(self.level,self.f_all,self.s,self.temp_path,self.software_name)
       for species, antibiotics in zip(df_species, antibiotics):
@@ -302,7 +303,7 @@ options:
 ```
 
 - Example: phylogeny-based evaluation of software named "Pseudo" on <em>E. coli</em> in the Linux shell
-```
+```console
 python AMR_software/Pseudo/evaluate.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs 10
 ```
 ## <a name="outputs"></a>2.4 Generate summary table
@@ -338,7 +339,7 @@ options:
 	-  The software is equipped with a support vector machine and a logistic regression. 
 	-  Generate a summary table of software named "Pseudo" on <em>E. coli</em>, under phylogeny-based evaluation.
    	-  Output file `Escherichia_coli_kma_False_tree_True_SummaryBenchmarking.txt` can be found at `<output_path>/Results/software/Pseudo/Escherichia_coli` in the form shown below.  
-```
+```console
 python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree  -cl_list 'svm' 'lr'  -cv ${cv_number} -temp ${log_path} -o ${output_path} -s 'Escherichia coli' 
 ```
 
@@ -363,3 +364,8 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
  - Create two Python files, named `benchmarking.py` and `evaluate_1.py`
 
  
+
+```python
+ 
+```
+

@@ -2,8 +2,8 @@
 Our [AMR phenotyping benchmarking workflow](https://github.com/hzi-bifo/AMR_benchmarking) is a collection of benchmarking datasets with predefined partitioning, adapted AMR phenotyping methods, each assigned with nested cross-validation or its derivatives evaluation approaches depending on the software's intrinsic design, a set of metrics, and summary tables and visualizations generation procedures. 
 
 In this tutorial, we provide a step-by-step fundamental guide for using our workflow to evaluate a model currently out of our benchmarking choice or that could be released in the feature by any third party. **Two types of machine-learning (ML)-based AMR phenotyping methods are provided as examples.**  
-- The first is a classic ML model 1) that can use the [scikit-learn](https://scikit-learn.org/stable/supervised_learning.html#supervised-learning) module for training, 2) in which the feature matrix could be built without phenotype information, 3) encompasses several classifiers. Among the benchmarked methods in our study, Seq2Geno2Pheno falls into this category. Those methods could be evaluated via nested cross-validations. 
-- The second ML model 1) does not necessitate hyperparameter cross-validations, 2) encompasses several classifiers, 3) which are not supported by scikit-learn model. Among the benchmarked methods in our study, Kover falls into this category. Those methods could be evaluated via an iterative evaluation approach accompanied by cross-validation to select the optimal classifier. 
+- The first is a classic ML model 1) that can use the [scikit-learn](https://scikit-learn.org/stable/supervised_learning.html#supervised-learning) module for training, 2) in which the feature matrix could be built without phenotype information, 3) encompasses several classifiers. Among the benchmarked methods in our study, Seq2Geno2Pheno falls into this category. Those methods could be evaluated via nested cross-validations, in which hyperparameter and classifier selections are performed at each iteration. 
+- The second ML model 1) possesses an inherent hyperparameter optimization process, 2) encompasses several classifiers, 3) which are not supported by scikit-learn model. Among the benchmarked methods in our study, Kover falls into this category. Those methods could be evaluated via an iterative evaluation approach, accompanied by cross-validation to select the optimal classifier. 
 
 
 ## Table of Contents
@@ -79,6 +79,7 @@ SCRIPTPATH=$(dirname "$SCRIPT")
   - Create a conda environment, and install packages with conda in Linux shell
   ```
   conda env create -n ${amr_env_name}  -f ./install/amr_env.yml python=3.7 
+  conda activate ${amr_env_name}
   ```
 ### <a name="data"></a>1.4 Download genome sequences
 - Download genome sequences via Linux shell
@@ -362,12 +363,34 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
 
 ## <a name="evaluation2"></a>3. The second example: ML-based methods with iterative evaluation
   - Create a folder under the `AMR_software` directory, preferably named as the software's name, e.g. `Pseudo` in this tutorial
-  - Copy Python files `benchmarking.py`, `evaluate_iter.py`, `run_iteration.sh`, and `` from `Pseudo` directory to your newly created fold
+  - Copy Python files `benchmarking.py`, `evaluate_iter.py`, `run_iteration.sh`, and `run_val.sh` from `Pseudo` directory to your newly created fold
 
 ### <a name="feature2"></a> 3.1 Feature building
+- Integrate the feature-building procedure for iteration evaluation into `benchmarking.py` via `prepare_feature` function (see above 2.1 Feature building)
+- Integrate the feature-building procedure for classifier selection in the CV into `benchmarking.py` via `prepare_feature_val` function
+```python
+
+```
 
 
 ### <a name="iter"></a> 3.2 Iterative evaluation
+
+```sh
+#!/bin/bash
+species="$1"
+feature_path="$2"
+n_jobs="$3"
+
+readarray -t Anti_List <  ${feature_path}/${species}/anti_list
+for anti in ${Anti_List[@]};do
+    for j in {0..9};do
+	##########################################################################################    
+	#### Software-specific command here to train the 9 training folds and test on the test fold
+	##########################################################################################    
+    done
+    wait
+done
+```
 
 ### <a name="classifier"></a> 3.3 Classifier selection via cross-validation
 

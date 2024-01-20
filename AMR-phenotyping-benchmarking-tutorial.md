@@ -2,8 +2,8 @@
 Our [AMR phenotyping benchmarking workflow](https://github.com/hzi-bifo/AMR_benchmarking) is a collection of benchmarking datasets with predefined partitioning, adapted AMR phenotyping methods, each assigned with nested cross-validation or its derivatives evaluation approaches depending on the software's intrinsic design, a set of metrics, and summary tables and visualizations generation procedures. 
 
 In this tutorial, we provide a step-by-step fundamental guide for using our workflow to evaluate a model currently out of our benchmarking choice or that could be released in the feature by any third party. **Two types of machine-learning (ML)-based AMR phenotyping methods are provided as examples.**  
-- The first is a classic ML model 1) that can use the [scikit-learn](https://scikit-learn.org/stable/supervised_learning.html#supervised-learning) module for training, 2) in which the feature matrix could be built without phenotype information, 3) encompasses several classifiers. Among our benchmarked methods, Seq2Geno2Pheno falls into this category. Those methods could be evaluated via nested cross-validations. 
-- The second ML model does not necessitate hyperparameter cross-validations and encompasses several classifiers, thus is evaluated via an iterative evaluation approach.
+- The first is a classic ML model 1) that can use the [scikit-learn](https://scikit-learn.org/stable/supervised_learning.html#supervised-learning) module for training, 2) in which the feature matrix could be built without phenotype information, 3) encompasses several classifiers. Among the benchmarked methods in our study, Seq2Geno2Pheno falls into this category. Those methods could be evaluated via nested cross-validations. 
+- The second ML model 1) does not necessitate hyperparameter cross-validations, 2) encompasses several classifiers, 3) which are not supported by scikit-learn model. Among the benchmarked methods in our study, Kover falls into this category. Those methods could be evaluated via an iterative evaluation approach accompanied by cross-validation to select the optimal classifier. 
 
 
 ## Table of Contents
@@ -19,9 +19,10 @@ In this tutorial, we provide a step-by-step fundamental guide for using our work
   - [2.3 Run the workflow](#run1)
   - [2.4 Generate summary table](#outputs)
 - [3. The second example: ML-based methods with iterative evaluation](#evaluation2)
-  - [3.1 Iterative evaluation](#iter)
-  - [3.2 Classifier selection](#classifier)
-  - [3.3 Run the workflow and outputs](#outputs)
+  - [3.1 Feature building](#feature2)
+  - [3.2 Iterative evaluation](#iter)
+  - [3.3 Classifier selection via cross-validation](#classifier)
+  - [3.4 Run the workflow and outputs](#outputs)
 
 
 
@@ -231,13 +232,12 @@ def prepare_feature(self):
                       index_best=search.best_index_
                       cv_results=search.cv_results_
                       current_pipe=hyperparameters_test_sub
-                      ###############################################################################################
+                      
   
-  
-  
-                      # retrain on train and val
+                      # retrain on train and validation data using the optimal hyperparameters
                       current_pipe.fit(X_val_train, y_val_train)
                       y_test_pred = current_pipe.predict(X_test)
+		      ###############################################################################################  
   
                       # calculate metric scores
                       f1 = f1_score(y_test, y_test_pred, average='macro')
@@ -361,8 +361,19 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
 | trimethoprim                | 0.84±0.14 | 0.78±0.28   | 0.90±0.06   | 0.90±0.04 | 0.85±0.15       | 0.84±0.13    | 0.89±0.08          | 0.92±0.09       | 0.81±0.31          | 0.76±0.29       | 0.913978495          | 0.894736842                 | 0.934065934              |   |   |
 
 ## <a name="evaluation2"></a>3. The second example: ML-based methods with iterative evaluation
- - Create two Python files, named `benchmarking.py` and `evaluate_1.py`
+  - Create a folder under the `AMR_software` directory, preferably named as the software's name, e.g. `Pseudo` in this tutorial
+  - Copy Python files `benchmarking.py` and `evaluate_iter.py` from `Pseudo` directory to your newly created fold
 
+### <a name="feature2"></a> 3.1 Feature building
+
+
+### <a name="iter"></a> 3.2 Iterative evaluation
+
+### <a name="classifier"></a> 3.3 Classifier selection via cross-validation
+
+
+
+### <a name="outputs"></a> 3.4 Run the workflow and outputs
  
 
 ```python

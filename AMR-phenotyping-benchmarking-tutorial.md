@@ -22,8 +22,8 @@ In this tutorial, we provide a step-by-step fundamental guide for using our work
   - [3.1 Feature building](#feature2)
   - [3.2 Iterative evaluation](#iter)
   - [3.3 Classifier selection via cross-validation](#classifier)
-  - [3.4 Run the workflow and outputs](#outputs)
-
+  - [3.4 Run the workflow ](#run2)
+  - [3.5 Generate summary table](#outputs2)
 
 
 
@@ -273,7 +273,7 @@ def prepare_feature(self):
 ### <a name="run1"></a>2.3 Run the workflow
 - Usage
 ```
-usage: evaluate.py [-h] -software SOFTWARE_NAME -sequence PATH_SEQUENCE [-temp TEMP_PATH] [-l LEVEL] [-f_all] [-f_phylotree] [-f_kma] [-s SPECIES [SPECIES ...]] [-f_ml] [-cv CV_NUMBER]
+usage: evaluate_ncv.py [-h] -software SOFTWARE_NAME -sequence PATH_SEQUENCE [-temp TEMP_PATH] [-l LEVEL] [-f_all] [-f_phylotree] [-f_kma] [-s SPECIES [SPECIES ...]] [-f_ml] [-cv CV_NUMBER]
                    [-n_jobs N_JOBS]
 
 options:
@@ -304,7 +304,7 @@ options:
 
 - Example: phylogeny-based evaluation of software named "Pseudo" on <em>E. coli</em> in the Linux shell
 ```console
-python AMR_software/Pseudo/evaluate.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs 10
+python AMR_software/Pseudo/evaluate_ncv.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs 10
 ```
 ## <a name="outputs"></a>2.4 Generate summary table
 - Usage
@@ -362,7 +362,7 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
 
 ## <a name="evaluation2"></a>3. The second example: ML-based methods with iterative evaluation
   - Create a folder under the `AMR_software` directory, preferably named as the software's name, e.g. `Pseudo` in this tutorial
-  - Copy Python files `benchmarking.py` and `evaluate_iter.py` from `Pseudo` directory to your newly created fold
+  - Copy Python files `benchmarking.py`, `evaluate_iter.py`, `run_iteration.sh`, and `` from `Pseudo` directory to your newly created fold
 
 ### <a name="feature2"></a> 3.1 Feature building
 
@@ -373,9 +373,29 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
 
 
 
-### <a name="outputs"></a> 3.4 Run the workflow and outputs
- 
+### <a name="run2"></a> 3.4 Run the workflow  
 
+- Example: phylogeny-based evaluation of software named "Pseudo" on <em>E. coli</em> in the Linux shell
+	- Prepare features
+	- Iterative evaluation over the 10 folds
+	- Cross-validation within the training set at each iteration to select the optimal classifier
+```console
+python AMR_software/Pseudo/evaluate_iter.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs 10
+```
+	
+```console
+
+```
+
+	
+
+```console
+
+```
+
+
+### <a name="outputs2"></a> 3.5 Generate summary table 
+ 
 ```python
  
 ```

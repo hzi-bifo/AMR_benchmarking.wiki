@@ -369,12 +369,60 @@ python ./src/analysis_utility/result_analysis.py -software 'Pseudo' -f_phylotree
 - Integrate the feature-building procedure for iteration evaluation into `benchmarking.py` via `prepare_feature` function (see above 2.1 Feature building)
 - Integrate the feature-building procedure for classifier selection in the CV into `benchmarking.py` via `prepare_feature_val` function
 ```python
+def prepare_feature_val(self):
+'''
+This feature-preparing procedure is for ML models 
+1) possessing an inherent hyperparameter optimization process, which means nested CV is not needed;
+but 2) encompassing several classifiers, which means we should still design a CV on the 9 training folds at each iteration
+to select the optimal classifier
+'''
 
+df_species,antibiotics=extract_infor(self.level,self.f_all,self.s,self.temp_path,self.software_name)
+for species, antibiotics in zip(df_species, antibiotics):
+    ### load antibiotics for this species; load sample PATRIC IDs for this species-antibiotic combination
+    antibiotics, ID, _ =  load_data.extract_info(species, False, self.level)
+    i_anti = 0
+
+    for anti in antibiotics:
+	id_all = ID[i_anti]  # sample names of all the 10 folds
+	i_anti += 1
+	id_all = np.array(id_all)
+
+	### 1. load CV folds
+	p_names = name_utility.GETname_meta(species,anti,self.level)
+	folds_txt=name_utility.GETname_folds(species,anti,self.level,self.f_kma,self.f_phylotree)
+	folders_sample = json.load(open(folds_txt, "rb"))
+	folders_index=name2index.Get_index(folders_sample,p_names) # CV folds
+
+	for out_cv in range(self.cv):
+	    test_samples_index = folders_index[out_cv]
+	    train_val_train_index = folders_index[:out_cv] + folders_index[out_cv + 1:]
+
+	    for inner_cv in range(self.cv-1):                        
+		val_index=train_val_train_index[inner_cv]
+		train_index=train_val_train_index[:inner_cv] + train_val_train_index[inner_cv+1 :]                        
+		id_train = id_all[list(itertools.chain.from_iterable(train_index))]  ## sample name list of CV training set
+		id_val = id_all[val_index]  ## sample name list of CV test set
+		
+		#########################################################################################################
+		## genome sequence location. Please use this information to load in sequence for building feature matrix.
+		sequence_train=[str(self.path_sequence) +'/'+ genome_id.astype(str)+'.fna' for genome_id in id_train]
+		sequence_testn=[str(self.path_sequence) +'/'+ genome_id.astype(str)+'.fna' for genome_id in id_val]
+		'''
+		2. prepare meta/feature files for this iteration of training samples
+		 only retain those in the training and validation CV folds    
+				    
+		 ![Please here add your codes for building features]                    
+		
+		 '''
+		## save the feature matrix to a folder under temp_path
+		data_feature.to_csv('<path_to_feature>', sep="\t")
+		#########################################################################################################
 ```
 
 
 ### <a name="iter"></a> 3.2 Iterative evaluation
-
+- Integrate the model into `run_iteration.sh`
 ```sh
 #!/bin/bash
 species="$1"
@@ -393,8 +441,24 @@ done
 ```
 
 ### <a name="classifier"></a> 3.3 Classifier selection via cross-validation
+- Integrate the model into `run_val.sh`
+```sh
+#!/bin/bash
+species="$1"
+feature_path="$2"
+n_jobs="$3"
 
-
+readarray -t Anti_List <  ${feature_path}/${species}/anti_list
+for anti in ${Anti_List[@]};do
+    for j in {0..9};do
+        for i in  {0..8};do
+          ##########################################################################################
+          #### Software-specific command here to train the 8 training folds and test on the test fold
+          ##########################################################################################
+        done
+    done
+done
+```
 
 ### <a name="run2"></a> 3.4 Run the workflow  
 
@@ -403,23 +467,11 @@ done
 	- Iterative evaluation over the 10 folds
 	- Cross-validation within the training set at each iteration to select the optimal classifier
 ```console
-python AMR_software/Pseudo/evaluate_iter.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs 10
+python AMR_software/Pseudo/evaluate_iter.py -software 'Pseudo' -s 'Escherichia coli' -sequence '/vol/projects/patric_genome' -temp ${log_path} -f_phylotree -cv 10 -n_jobs ${n_jobs}
+bash  AMR_software/Pseudo/run_iteration.sh 'Escherichia coli' <feature_path>  ${amr_env_name}
+bash  AMR_software/Pseudo/run_val.sh 'Escherichia coli' <feature_path>  ${amr_env_name}
 ```
-	
-```console
-
-```
-
-	
-
-```console
-
-```
-
-
+ 
 ### <a name="outputs2"></a> 3.5 Generate summary table 
- 
-```python
- 
-```
+ - Need to design the codes depending on software-specific report format 
 
